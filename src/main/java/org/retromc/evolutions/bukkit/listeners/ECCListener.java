@@ -371,7 +371,7 @@ public class ECCListener implements org.bukkit.event.Listener {
     public void onPlayerCommandPreprocessEvent(PlayerCommandPreprocessEvent event) {
         String message = event.getMessage().toLowerCase();
 
-        if (message.startsWith("/vanish") || message.startsWith("/fakequit") || message.startsWith("/fq") || message.startsWith("/fj") || message.startsWith("/fakejoin")) {
+        if (message.startsWith("/vanish") || message.startsWith("/unvanish") ||message.startsWith("/fakequit") || message.startsWith("/fq") || message.startsWith("/fj") || message.startsWith("/fakejoin")) {
             plugin.getServer().getScheduler().scheduleSyncDelayedTask(plugin, new Runnable() {
                 public void run() {
                     Player player = event.getPlayer();
