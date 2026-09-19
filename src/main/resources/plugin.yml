@@ -1,0 +1,34 @@
+name: ${project.name}
+description: ${project.description}
+main: org.retromc.evolutions.bukkit.EvolutionClientControl
+version: ${project.version}
+load: STARTUP
+authors:
+  - JohnyMuffin
+  - Garsoon
+  - Grassboii
+
+depend:
+  - RetroBridge
+
+softdepend:
+  - LogBlock
+  - JBans
+
+commands:
+  clientstatus:
+    description: Shows Beta Evolutions client usage and versions
+    usage: /clientstatus [player]
+    permission: evolutions.clientstatus
+    aliases: clientinfo
+  nametag:
+    description: Set nametag color for yourself or another player
+    usage: /nametag <color|clear> [player]
+    permission: evolutions.client.nametag
+  ping:
+    description: Show your ping for Beta Evolutions clients
+    usage: /ping
+  lba:
+    description: Lookup for LogBlock augmenent view
+    usage: /lba
+    permission: logblock.lookup # The same permission as LogBlock lookup
