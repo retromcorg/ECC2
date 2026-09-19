@@ -86,9 +86,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # server-id must match the <id> in the pom's <distributionManagement>, or
-      # `mvn deploy` skips the credentials and fails with a 401.
-      # The pom's distributionManagement id is johnymuffin-nexus.
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
