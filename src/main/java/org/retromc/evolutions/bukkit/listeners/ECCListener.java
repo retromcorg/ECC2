@@ -98,7 +98,11 @@ public class ECCListener implements org.bukkit.event.Listener {
         String tablistTopText = this.config.getConfigColouredString("settings.server-info.tablist-top-text.value");
         String tablistBottomText = this.config.getConfigColouredString("settings.server-info.tablist-bottom-text.value");
 
-        HandshakeInitiationEvent handshakeInitiationEvent = new HandshakeInitiationEvent(serverName, this.plugin.getDescription().getVersion(), tablistTopText, tablistBottomText);
+        // Null when unset or blank, which leaves the client on its default skin/cape server
+        String skinServerUrl = this.config.getConfigOptionalString("settings.server-info.skin-server-url.value");
+        String capeServerUrl = this.config.getConfigOptionalString("settings.server-info.cape-server-url.value");
+
+        HandshakeInitiationEvent handshakeInitiationEvent = new HandshakeInitiationEvent(serverName, this.plugin.getDescription().getVersion(), tablistTopText, tablistBottomText, skinServerUrl, capeServerUrl);
         eventTasks.sendPacket(player, handshakeInitiationEvent, true);
     }
 

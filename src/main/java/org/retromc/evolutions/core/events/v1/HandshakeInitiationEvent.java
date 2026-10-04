@@ -18,6 +18,11 @@ public class HandshakeInitiationEvent extends JsonEvent {
     public String tablistTopText;
     public String tablistBottomText;
 
+    // Optional URL templates for a custom skin/cape server. {username} is replaced with the player's name,
+    // e.g. https://skins.example.com/api/skin/{username}
+    public String skinServerUrl;
+    public String capeServerUrl;
+
     public HandshakeInitiationEvent() {
     }
 
@@ -31,6 +36,15 @@ public class HandshakeInitiationEvent extends JsonEvent {
         this.pluginVersion = pluginVersion;
         this.tablistTopText = tablistTopText;
         this.tablistBottomText = tablistBottomText;
+    }
+
+    public HandshakeInitiationEvent(String serverName, String pluginVersion, String tablistTopText, String tablistBottomText, String skinServerUrl, String capeServerUrl) {
+        this.serverName = serverName;
+        this.pluginVersion = pluginVersion;
+        this.tablistTopText = tablistTopText;
+        this.tablistBottomText = tablistBottomText;
+        this.skinServerUrl = skinServerUrl;
+        this.capeServerUrl = capeServerUrl;
     }
 
 
@@ -63,6 +77,14 @@ public class HandshakeInitiationEvent extends JsonEvent {
             data.addProperty("tablistBottomText", tablistBottomText);
         }
 
+        if (skinServerUrl != null) {
+            data.addProperty("skinServerUrl", skinServerUrl);
+        }
+
+        if (capeServerUrl != null) {
+            data.addProperty("capeServerUrl", capeServerUrl);
+        }
+
         return data;
     }
 
@@ -81,6 +103,14 @@ public class HandshakeInitiationEvent extends JsonEvent {
 
         if(data.has("tablistBottomText") && !data.get("tablistBottomText").isJsonNull()) {
             tablistBottomText = data.get("tablistBottomText").getAsString();
+        }
+
+        if (data.has("skinServerUrl") && !data.get("skinServerUrl").isJsonNull()) {
+            skinServerUrl = data.get("skinServerUrl").getAsString();
+        }
+
+        if (data.has("capeServerUrl") && !data.get("capeServerUrl").isJsonNull()) {
+            capeServerUrl = data.get("capeServerUrl").getAsString();
         }
     }
 }

@@ -60,6 +60,12 @@ public class Config extends Configuration {
         generateConfigOption("settings.server-info.tablist-bottom-text.info", "The footer shown below the client tab list.");
         generateConfigOption("settings.server-info.tablist-bottom-text.value", "§7mc.retromc.org");
 
+        generateConfigOption("settings.server-info.skin-server-url.info", "Optional custom skin server URL for Beta Evolutions clients. Must start with http:// or https:// and contain {username}, which the client replaces with the player's name (e.g. https://skins.example.com/api/skin/{username}). Leave blank to use the client default.");
+        generateConfigOption("settings.server-info.skin-server-url.value", "");
+
+        generateConfigOption("settings.server-info.cape-server-url.info", "Optional custom cape server URL for Beta Evolutions clients. Must start with http:// or https:// and contain {username}, which the client replaces with the player's name (e.g. https://skins.example.com/api/cape/{username}). Leave blank to use the client default.");
+        generateConfigOption("settings.server-info.cape-server-url.value", "");
+
         // Set minimum semantic version for clients to connect with. This is used to block older clients that may not be compatible with the current server setup.
         generateConfigOption("settings.server-info.minimum-client-version.info", "The minimum semantic version of Beta Evolutions that is permitted to establish Beta Evolutions communication with the server. This is used to block older clients that may not be compatible with the current server setup. Should be in the format of X.Y.Z where X is the major version, Y is the minor version, and Z is the patch version.");
         generateConfigOption("settings.server-info.minimum-client-version.value", "2.0.0");
@@ -156,6 +162,23 @@ public class Config extends Configuration {
 
     public Boolean getConfigBoolean(String key) {
         return Boolean.valueOf(getConfigString(key));
+    }
+
+    /**
+     * Reads a string verbatim.
+     * Returns null when the option is unset or blank.
+     *
+     * @param key The configuration key.
+     * @return The trimmed value, or null if the option is unset or blank.
+     */
+    public String getConfigOptionalString(String key) {
+        final Object value = getConfigOption(key);
+        if (value == null) {
+            return null;
+        }
+
+        final String text = String.valueOf(value).trim();
+        return text.isEmpty() ? null : text;
     }
 
     /**
