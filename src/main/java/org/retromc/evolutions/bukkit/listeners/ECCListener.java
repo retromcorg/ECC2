@@ -186,6 +186,12 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             for (ClientPrivilege privilege : ClientPrivilege.values()) {
                 boolean hasPermission = player.hasPermission(privilege.getPermissionNode()) || player.isOp() || player.hasPermission("evolutions.client.admin");
+
+                // Don't offer the painting selector when this server can't change paintings
+                if (privilege == ClientPrivilege.PAINTING_SELECTOR && !plugin.getPaintingSelector().isAvailable()) {
+                    hasPermission = false;
+                }
+
                 privilegeManager.set(privilege, hasPermission);
             }
 
@@ -297,6 +303,8 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             quickPlayerTeleportEvent.success = player.teleport(targetPlayer.getLocation());
             eventTasks.sendPacket(player, quickPlayerTeleportEvent);
+        } else if (event instanceof PaintingSelectEvent) {
+            plugin.getPaintingSelector().handleSelectEvent(player, (PaintingSelectEvent) event);
         }
     }
 

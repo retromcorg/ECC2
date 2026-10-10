@@ -20,6 +20,7 @@ import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.bukkit.nametag.NametagManager;
 import org.retromc.evolutions.bukkit.packets.Packet221JsonEvent;
 import org.retromc.evolutions.bukkit.packets.Packet222Ping;
+import org.retromc.evolutions.bukkit.painting.PaintingSelectorManager;
 import org.retromc.evolutions.bukkit.ping.PingTracker;
 import org.retromc.evolutions.bukkit.tasks.V1UpdateMessageTask;
 
@@ -42,6 +43,7 @@ public class EvolutionClientControl extends JavaPlugin {
     private EventTasks eventTasks;
     private IntegrationManager integrationManager;
     private NametagManager nametagManager;
+    private PaintingSelectorManager paintingSelector;
 
     private HashMap<UUID, ClientStatus> clientStatuses = new HashMap<>(); // Track the client info (if they are using beta evo, etc) for each player
 
@@ -76,6 +78,7 @@ public class EvolutionClientControl extends JavaPlugin {
         eventTasks = new EventTasks(this);
         nametagManager = new NametagManager(this);
         pingTracker = new PingTracker(this);
+        paintingSelector = new PaintingSelectorManager(this);
 
         // Register the commands
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
@@ -104,6 +107,7 @@ public class EvolutionClientControl extends JavaPlugin {
         // Register the listeners
         ECCListener ECCListener = new ECCListener(this);
         getServer().getPluginManager().registerEvents(ECCListener, this);
+        getServer().getPluginManager().registerEvents(paintingSelector, this);
 
         // Optional JBans integration for LMBD ban events and evidence tokens. If JBans is not installed, the plugin will still function but these features will be unavailable.
         if (Bukkit.getPluginManager().getPlugin("JBans") != null) {
@@ -192,6 +196,10 @@ public class EvolutionClientControl extends JavaPlugin {
 
     public NametagManager getNametagManager() {
         return nametagManager;
+    }
+
+    public PaintingSelectorManager getPaintingSelector() {
+        return paintingSelector;
     }
 
     public IntegrationManager getIntegrationManager() {

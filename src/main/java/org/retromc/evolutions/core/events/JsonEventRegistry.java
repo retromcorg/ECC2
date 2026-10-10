@@ -35,6 +35,7 @@ public final class JsonEventRegistry {
         registerEventType(1, VanishStateEvent.TYPE, VanishStateEvent.class);
         registerEventType(1, StaffTeleportEvent.TYPE, StaffTeleportEvent.class);
         registerEventType(1, QuickPlayerTeleportEvent.TYPE, QuickPlayerTeleportEvent.class);
+        registerEventType(1, PaintingSelectEvent.TYPE, PaintingSelectEvent.class);
     }
 
     public static void registerEventType(int protocol, String type, Class<? extends JsonEvent> clazz) {

@@ -36,6 +36,7 @@ public enum ClientPrivilege {
     VOIP_CONNECT("VOIP Connect", false, "Allows connecting to the VOIP relay. This requires ECC2-RMC.", "evolutions.client.voip.connect"),
     VOIP_TALK("VOIP Talk", false, "Allows transmitting voice audio. This requires ECC2-RMC.", "evolutions.client.voip.talk"),
     QUICK_MINE("Quick Mine", true, "Allows faster mining by skipping the 'block hit delay'.", "evolutions.client.quick_mine"),
+    PAINTING_SELECTOR("Painting Selector", false, "Allows choosing which painting is placed instead of a random one.", "evolutions.client.painting_selector"),
 
     // Always Enabled (don't edit this)
     ALWAYS_ENABLED("Always Enabled", true, "This privilege is always enabled and cannot be disabled.", "evolutions.client.always_enabled");
