@@ -102,6 +102,30 @@ public class EventTasks {
         return true;
     }
 
+    /**
+     * Send a packet that was already encoded, so one message going to many players is only serialised once.
+     * The packet is never modified after construction, so the same instance is safe to send to several connections.
+     *
+     * @param type event type, only used for debug logging
+     */
+    public boolean sendEncodedPacket(final Player p, final Packet221JsonEvent packet, final String type) {
+        if (!plugin.getApi().isBetaEvoClient(p.getUniqueId())) {
+            plugin.debugLogger(Level.INFO, "Not sending " + type + " to non-Beta Evolution client: " + p.getName());
+            return false;
+        }
+        if (!p.isOnline()) {
+            plugin.debugLogger(Level.WARNING, "Failed to send " + type + " to offline player: " + p.getName());
+            return false;
+        }
+        final PlayerConnection connection = p.getConnection();
+        if (connection == null) {
+            plugin.debugLogger(Level.WARNING, "Failed to send " + type + " to " + p.getName() + ": no connection");
+            return false;
+        }
+        connection.sendPacket(packet);
+        return true;
+    }
+
     public boolean sendPacket(final Player p, final JsonEvent event, final String versionRequired, final boolean sendToUnknown) {
 
         // Check player is using Beta Evolution client

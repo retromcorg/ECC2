@@ -111,6 +111,7 @@ public class ECCListener implements org.bukkit.event.Listener {
         UUID uuid = event.getPlayer().getUniqueId();
         plugin.removeClientStatus(uuid); // Remove any handshake state for the player
         plugin.getPingTracker().clear(uuid);
+        plugin.getModChannelRelay().onSessionEnd(event.getPlayer());
 
         cancelTypingTimeout(uuid);
         boolean wasTyping = typingPlayers.remove(uuid);
@@ -202,6 +203,9 @@ public class ECCListener implements org.bukkit.event.Listener {
                 VanishStateEvent vanishStateEvent = new VanishStateEvent(plugin.getIntegrationManager().isVanished(player.getUniqueId()));
                 eventTasks.sendPacket(player, vanishStateEvent);
             }
+
+            // Offer the mod channel relay (version gated, older clients never see it)
+            plugin.getModChannelRelay().onClientReady(player);
         } else if (event instanceof PlayerListEvent) {
             // Handle PlayerList request from client
             plugin.logger(Level.INFO, "Player list requested by " + player.getName());
@@ -218,6 +222,7 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             // Set the player to a non-Evolutions client. This should stop any further communication.
             plugin.setClientStatus(player.getUniqueId(), new ClientStatus());
+            plugin.getModChannelRelay().onSessionEnd(player);
         } else if (event instanceof StaffTeleportEvent) {
             StaffTeleportEvent staffTeleportEvent = (StaffTeleportEvent) event;
 
@@ -305,6 +310,10 @@ public class ECCListener implements org.bukkit.event.Listener {
             eventTasks.sendPacket(player, quickPlayerTeleportEvent);
         } else if (event instanceof PaintingSelectEvent) {
             plugin.getPaintingSelector().handleSelectEvent(player, (PaintingSelectEvent) event);
+        } else if (event instanceof ModChannelRegisterEvent) {
+            plugin.getModChannelRelay().handleRegister(player, (ModChannelRegisterEvent) event);
+        } else if (event instanceof ModMessageEvent) {
+            plugin.getModChannelRelay().handleMessage(player, (ModMessageEvent) event);
         }
     }
 

@@ -32,3 +32,8 @@ commands:
     description: Lookup for LogBlock augmenent view
     usage: /lba
     permission: logblock.lookup # The same permission as LogBlock lookup
+
+permissions:
+  evolutions.client.modchannels:
+    description: Lets the player's Beta Evolutions client use mod channels (client to client mod messages relayed by the server)
+    default: true

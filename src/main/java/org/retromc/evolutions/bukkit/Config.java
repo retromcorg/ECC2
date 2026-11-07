@@ -77,6 +77,19 @@ public class Config extends Configuration {
         generateConfigOption("settings.logblock-ar.info", "Whether the /lba LogBlock augmented view is available. Requires a compatible LogBlock plugin to be installed.");
         generateConfigOption("settings.logblock-ar.value", true);
 
+        generateConfigOption("settings.mod-channels.enabled.info", "Whether to relay mod channel messages between Beta Evolutions clients. Clients register any channel they like and the server forwards messages to other players on the same channel. Players need the evolutions.client.modchannels permission (default for everyone).");
+        generateConfigOption("settings.mod-channels.enabled.value", true);
+
+        generateConfigOption("settings.mod-channels.max-channels-per-player.info", "The maximum number of mod channels one player can register.");
+        generateConfigOption("settings.mod-channels.max-channels-per-player.value", 16);
+
+        generateConfigOption("settings.mod-channels.max-payload-chars.info", "The maximum size of one mod channel message payload, in JSON characters.");
+        generateConfigOption("settings.mod-channels.max-payload-chars.value", 32768);
+
+        this.removeProperty("settings.mod-channels.max-radius");
+        this.removeProperty("settings.mod-channels.messages-per-second");
+        this.removeProperty("settings.mod-channels.burst");
+
     }
 
     private void convertToNewConfig() {

@@ -1,12 +1,15 @@
 package org.retromc.evolutions.bukkit;
 
+import com.google.gson.JsonObject;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.core.events.v1.CenterMessageEvent;
 import org.retromc.evolutions.core.events.v1.SoundFromURLEvent;
 
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public class EvolutionsApiImpl implements EvolutionsAPI {
@@ -78,6 +81,31 @@ public class EvolutionsApiImpl implements EvolutionsAPI {
         if (!isBetaEvoClient(player.getUniqueId())) return;
         CenterMessageEvent ev = new CenterMessageEvent(message, durationMs);
         plugin.getEventTasks().sendPacket(player, ev, "2.0.3", true);
+    }
+
+    @Override
+    public Map<String, String> getModChannels(UUID playerUUID) {
+        return plugin.getModChannelRelay().getRegisteredChannels(playerUUID);
+    }
+
+    @Override
+    public Set<UUID> getModChannelRegistrants(String channel) {
+        return plugin.getModChannelRelay().getRegistrants(channel);
+    }
+
+    @Override
+    public boolean sendModMessage(Player player, String channel, JsonObject payload) {
+        return plugin.getModChannelRelay().sendFromServer(player, channel, payload);
+    }
+
+    @Override
+    public int broadcastModMessage(String channel, JsonObject payload) {
+        return plugin.getModChannelRelay().broadcastFromServer(channel, payload);
+    }
+
+    @Override
+    public int broadcastModMessage(String channel, JsonObject payload, Location center, double radius) {
+        return plugin.getModChannelRelay().broadcastFromServer(channel, payload, center, radius);
     }
 
     private static boolean isWithinRadius(Location a, Location b, double radius) {
