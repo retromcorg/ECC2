@@ -36,6 +36,12 @@ public final class JsonEventRegistry {
         registerEventType(1, StaffTeleportEvent.TYPE, StaffTeleportEvent.class);
         registerEventType(1, QuickPlayerTeleportEvent.TYPE, QuickPlayerTeleportEvent.class);
         registerEventType(1, PaintingSelectEvent.TYPE, PaintingSelectEvent.class);
+
+        // Mod channels (client to client mod messages relayed by the server)
+        registerEventType(1, ModChannelsAvailableEvent.TYPE, ModChannelsAvailableEvent.class);
+        registerEventType(1, ModChannelRegisterEvent.TYPE, ModChannelRegisterEvent.class);
+        registerEventType(1, ModChannelPeersEvent.TYPE, ModChannelPeersEvent.class);
+        registerEventType(1, ModMessageEvent.TYPE, ModMessageEvent.class);
     }
 
     public static void registerEventType(int protocol, String type, Class<? extends JsonEvent> clazz) {
