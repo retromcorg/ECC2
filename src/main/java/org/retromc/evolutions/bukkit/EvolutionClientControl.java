@@ -1,5 +1,6 @@
 package org.retromc.evolutions.bukkit;
 
+import org.retromc.evolutions.bukkit.cookies.CookieService;
 import org.retromc.evolutions.bukkit.modchannels.ModChannelRelay;
 import com.johnymuffin.jban.beta.JohnyBans;
 import com.legacyminecraft.poseidon.network.protocol.ProtocolManager;
@@ -46,6 +47,7 @@ public class EvolutionClientControl extends JavaPlugin {
     private NametagManager nametagManager;
     private PaintingSelectorManager paintingSelector;
     private ModChannelRelay modChannelRelay;
+    private CookieService cookieService;
 
     private HashMap<UUID, ClientStatus> clientStatuses = new HashMap<>(); // Track the client info (if they are using beta evo, etc) for each player
 
@@ -82,6 +84,7 @@ public class EvolutionClientControl extends JavaPlugin {
         pingTracker = new PingTracker(this);
         paintingSelector = new PaintingSelectorManager(this);
         modChannelRelay = new ModChannelRelay(this);
+        cookieService = new CookieService(this);
 
         // Register the commands
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
@@ -207,6 +210,10 @@ public class EvolutionClientControl extends JavaPlugin {
 
     public ModChannelRelay getModChannelRelay() {
         return modChannelRelay;
+    }
+
+    public CookieService getCookieService() {
+        return cookieService;
     }
 
     public IntegrationManager getIntegrationManager() {

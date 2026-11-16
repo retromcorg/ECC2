@@ -42,6 +42,12 @@ public final class JsonEventRegistry {
         registerEventType(1, ModChannelRegisterEvent.TYPE, ModChannelRegisterEvent.class);
         registerEventType(1, ModChannelPeersEvent.TYPE, ModChannelPeersEvent.class);
         registerEventType(1, ModMessageEvent.TYPE, ModMessageEvent.class);
+
+        // Server cookies and server transfer
+        registerEventType(1, CookieStoreEvent.TYPE, CookieStoreEvent.class);
+        registerEventType(1, CookieRequestEvent.TYPE, CookieRequestEvent.class);
+        registerEventType(1, CookieResponseEvent.TYPE, CookieResponseEvent.class);
+        registerEventType(1, TransferEvent.TYPE, TransferEvent.class);
     }
 
     public static void registerEventType(int protocol, String type, Class<? extends JsonEvent> clazz) {

@@ -3,6 +3,8 @@ package org.retromc.evolutions.bukkit;
 import com.google.gson.JsonObject;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.retromc.evolutions.bukkit.cookies.CookieScope;
+import org.retromc.evolutions.bukkit.cookies.CookieState;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.core.events.v1.CenterMessageEvent;
 import org.retromc.evolutions.core.events.v1.SoundFromURLEvent;
@@ -11,6 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class EvolutionsApiImpl implements EvolutionsAPI {
 
@@ -106,6 +109,26 @@ public class EvolutionsApiImpl implements EvolutionsAPI {
     @Override
     public int broadcastModMessage(String channel, JsonObject payload, Location center, double radius) {
         return plugin.getModChannelRelay().broadcastFromServer(channel, payload, center, radius);
+    }
+
+    @Override
+    public boolean setCookie(Player player, String key, String value, CookieScope scope, CookieState state, String domain, Long expiresAt) {
+        return plugin.getCookieService().setCookie(player, key, value, scope, state, domain, expiresAt);
+    }
+
+    @Override
+    public boolean deleteCookie(Player player, String key, CookieScope scope, String domain) {
+        return plugin.getCookieService().deleteCookie(player, key, scope, domain);
+    }
+
+    @Override
+    public boolean requestCookie(Player player, String key, Consumer<String> callback) {
+        return plugin.getCookieService().requestCookie(player, key, callback);
+    }
+
+    @Override
+    public boolean transfer(Player player, String host, int port) {
+        return plugin.getCookieService().transfer(player, host, port);
     }
 
     private static boolean isWithinRadius(Location a, Location b, double radius) {

@@ -15,6 +15,7 @@ import org.bukkit.event.server.PluginEnableEvent;
 import org.retromc.retrobridge.RetroBridge;
 import org.retromc.evolutions.bukkit.Config;
 import org.retromc.evolutions.bukkit.EvolutionClientControl;
+import org.retromc.evolutions.bukkit.events.ClientHandshakeEvent;
 import org.retromc.evolutions.bukkit.events.EventTasks;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.bukkit.packets.Packet221JsonEvent;
@@ -112,6 +113,7 @@ public class ECCListener implements org.bukkit.event.Listener {
         plugin.removeClientStatus(uuid); // Remove any handshake state for the player
         plugin.getPingTracker().clear(uuid);
         plugin.getModChannelRelay().onSessionEnd(event.getPlayer());
+        plugin.getCookieService().onSessionEnd(event.getPlayer());
 
         cancelTypingTimeout(uuid);
         boolean wasTyping = typingPlayers.remove(uuid);
@@ -206,6 +208,8 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             // Offer the mod channel relay (version gated, older clients never see it)
             plugin.getModChannelRelay().onClientReady(player);
+
+            Bukkit.getPluginManager().callEvent(new ClientHandshakeEvent(player, status));
         } else if (event instanceof PlayerListEvent) {
             // Handle PlayerList request from client
             plugin.logger(Level.INFO, "Player list requested by " + player.getName());
@@ -223,6 +227,7 @@ public class ECCListener implements org.bukkit.event.Listener {
             // Set the player to a non-Evolutions client. This should stop any further communication.
             plugin.setClientStatus(player.getUniqueId(), new ClientStatus());
             plugin.getModChannelRelay().onSessionEnd(player);
+            plugin.getCookieService().onSessionEnd(player);
         } else if (event instanceof StaffTeleportEvent) {
             StaffTeleportEvent staffTeleportEvent = (StaffTeleportEvent) event;
 
@@ -314,6 +319,8 @@ public class ECCListener implements org.bukkit.event.Listener {
             plugin.getModChannelRelay().handleRegister(player, (ModChannelRegisterEvent) event);
         } else if (event instanceof ModMessageEvent) {
             plugin.getModChannelRelay().handleMessage(player, (ModMessageEvent) event);
+        } else if (event instanceof CookieResponseEvent) {
+            plugin.getCookieService().handleResponse(player, (CookieResponseEvent) event);
         }
     }
 
