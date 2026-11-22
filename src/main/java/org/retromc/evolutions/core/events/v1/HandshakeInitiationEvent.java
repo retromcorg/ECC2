@@ -3,6 +3,8 @@ package org.retromc.evolutions.core.events.v1;
 import com.google.gson.JsonObject;
 import org.retromc.evolutions.core.events.JsonEvent;
 
+import java.util.UUID;
+
 // This event is sent by the server to initiate a handshake with the client after confirming a Beta Evolutions connection type.
 public class HandshakeInitiationEvent extends JsonEvent {
 
@@ -22,6 +24,8 @@ public class HandshakeInitiationEvent extends JsonEvent {
     // e.g. https://skins.example.com/api/skin/{username}
     public String skinServerUrl;
     public String capeServerUrl;
+
+    public UUID playerUuid;
 
     public HandshakeInitiationEvent() {
     }
@@ -85,6 +89,10 @@ public class HandshakeInitiationEvent extends JsonEvent {
             data.addProperty("capeServerUrl", capeServerUrl);
         }
 
+        if (playerUuid != null) {
+            data.addProperty("playerUuid", playerUuid.toString());
+        }
+
         return data;
     }
 
@@ -111,6 +119,14 @@ public class HandshakeInitiationEvent extends JsonEvent {
 
         if (data.has("capeServerUrl") && !data.get("capeServerUrl").isJsonNull()) {
             capeServerUrl = data.get("capeServerUrl").getAsString();
+        }
+
+        if (data.has("playerUuid") && !data.get("playerUuid").isJsonNull()) {
+            try {
+                playerUuid = UUID.fromString(data.get("playerUuid").getAsString());
+            } catch (IllegalArgumentException e) {
+                playerUuid = null;
+            }
         }
     }
 }

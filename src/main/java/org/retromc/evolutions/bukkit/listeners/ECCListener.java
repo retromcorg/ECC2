@@ -104,6 +104,7 @@ public class ECCListener implements org.bukkit.event.Listener {
         String capeServerUrl = this.config.getConfigOptionalString("settings.server-info.cape-server-url.value");
 
         HandshakeInitiationEvent handshakeInitiationEvent = new HandshakeInitiationEvent(serverName, this.plugin.getDescription().getVersion(), tablistTopText, tablistBottomText, skinServerUrl, capeServerUrl);
+        handshakeInitiationEvent.playerUuid = player.getUniqueId();
         eventTasks.sendPacket(player, handshakeInitiationEvent, true);
     }
 
