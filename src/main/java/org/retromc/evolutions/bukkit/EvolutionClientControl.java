@@ -14,6 +14,7 @@ import org.retromc.evolutions.bukkit.commands.ClientStatusCommand;
 import org.retromc.evolutions.bukkit.commands.LBACommand;
 import org.retromc.evolutions.bukkit.commands.NametagCommand;
 import org.retromc.evolutions.bukkit.commands.PingCommand;
+import org.retromc.evolutions.bukkit.commands.TransferCommand;
 import org.retromc.evolutions.bukkit.events.EventTasks;
 import org.retromc.evolutions.bukkit.listeners.ECCListener;
 import org.retromc.evolutions.bukkit.listeners.LMBDListener;
@@ -90,6 +91,7 @@ public class EvolutionClientControl extends JavaPlugin {
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
         getCommand("nametag").setExecutor(new NametagCommand(this));
         getCommand("ping").setExecutor(new PingCommand(this));
+        getCommand("transfer").setExecutor(new TransferCommand(this));
 
         // The LogBlock augmented view is optional and requires a compatible LogBlock plugin to be installed. If the config option is disabled or LogBlock is not found, the /lba command will not be registered.
         if (!configuration.getConfigBoolean("settings.logblock-ar.value")) {

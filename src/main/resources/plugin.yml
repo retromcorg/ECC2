@@ -32,8 +32,15 @@ commands:
     description: Lookup for LogBlock augmenent view
     usage: /lba
     permission: logblock.lookup # The same permission as LogBlock lookup
+  transfer:
+    description: Send a Beta Evolutions client to another server
+    usage: /transfer <player> <host> [port]
+    permission: evolutions.transfer
 
 permissions:
+  evolutions.transfer:
+    description: Lets the player use /transfer
+    default: op
   evolutions.client.modchannels:
     description: Lets the player's Beta Evolutions client use mod channels (client to client mod messages relayed by the server)
     default: true
