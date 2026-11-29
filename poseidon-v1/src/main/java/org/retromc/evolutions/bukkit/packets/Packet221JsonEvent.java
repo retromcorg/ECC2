@@ -6,6 +6,7 @@ import net.minecraft.server.NetHandler;
 import net.minecraft.server.Packet;
 import org.retromc.evolutions.core.events.JsonEvent;
 import org.retromc.evolutions.core.events.JsonEventRegistry;
+import org.retromc.evolutions.core.protocol.JsonEventPacketCodec;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -17,9 +18,8 @@ import java.io.IOException;
  */
 public class Packet221JsonEvent extends Packet {
 
-    public static final int PACKET_ID = 221;
+    public static final int PACKET_ID = JsonEventPacketCodec.PACKET_ID;
 
-    private static final int MAX_PACKET_SIZE = 256000; // 500 KB
 
     private static Gson gson = new Gson();
 
@@ -43,15 +43,7 @@ public class Packet221JsonEvent extends Packet {
 
     @Override
     public void a(DataInputStream datainputstream) throws IOException {
-        int length = datainputstream.readInt();
-        if (length < 0 || length > MAX_PACKET_SIZE) {
-            throw new IOException("Invalid JSON data length: " + length + ", min: 0, max: " + MAX_PACKET_SIZE);
-        }
-        StringBuilder sb = new StringBuilder(length);
-        for (int i = 0; i < length; i++) {
-            sb.append(datainputstream.readChar());
-        }
-        this.jsonString = sb.toString();
+        this.jsonString = JsonEventPacketCodec.read(datainputstream);
     }
 
     @Override
@@ -60,12 +52,7 @@ public class Packet221JsonEvent extends Packet {
             return;
         }
 
-        if (jsonString.length() > MAX_PACKET_SIZE) {
-            throw new IOException("JSON data exceeds maximum allowed size");
-        }
-
-        dataoutputstream.writeInt(jsonString.length());
-        dataoutputstream.writeChars(jsonString);
+        JsonEventPacketCodec.write(dataoutputstream, jsonString);
     }
 
     // Handled through PlayerReceivePacketEvent in PlatformListener, not the NetHandler
@@ -75,6 +62,6 @@ public class Packet221JsonEvent extends Packet {
 
     @Override
     public int a() {
-        return jsonString == null ? 0 : 4 + jsonString.length() * 2;
+        return JsonEventPacketCodec.size(jsonString);
     }
 }

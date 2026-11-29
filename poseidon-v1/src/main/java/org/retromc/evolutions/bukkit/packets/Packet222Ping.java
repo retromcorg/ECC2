@@ -2,6 +2,7 @@ package org.retromc.evolutions.bukkit.packets;
 
 import net.minecraft.server.NetHandler;
 import net.minecraft.server.Packet;
+import org.retromc.evolutions.core.protocol.PingPacketCodec;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -13,7 +14,7 @@ import java.io.IOException;
  */
 public class Packet222Ping extends Packet {
 
-    public static final int PACKET_ID = 222;
+    public static final int PACKET_ID = PingPacketCodec.PACKET_ID;
 
     public long time; // Use System.nanoTime() serverside to prevent NTP and stuff from interfering with the ping times
 
@@ -27,12 +28,12 @@ public class Packet222Ping extends Packet {
 
     @Override
     public void a(DataInputStream datainputstream) throws IOException {
-        this.time = datainputstream.readLong();
+        this.time = PingPacketCodec.read(datainputstream);
     }
 
     @Override
     public void a(DataOutputStream dataoutputstream) throws IOException {
-        dataoutputstream.writeLong(time);
+        PingPacketCodec.write(dataoutputstream, time);
     }
 
     // Handled through PlayerReceivePacketEvent in PlatformListener, not the NetHandler
@@ -42,6 +43,6 @@ public class Packet222Ping extends Packet {
 
     @Override
     public int a() {
-        return 8;
+        return PingPacketCodec.SIZE;
     }
 }
