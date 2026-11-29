@@ -41,20 +41,26 @@ jobs:
       - name: Read Maven project version
         id: version
         run: |
-          VERSION=$(mvn -B -q -DforceStdout help:evaluate -Dexpression=project.version)
+          VERSION=$(mvn -B -q -N -DforceStdout help:evaluate -Dexpression=project.version | tail -n 1)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Building version: $VERSION"
 
       - name: Build
         run: mvn -B clean install
 
-      - name: Upload artifact
+      - name: Upload Poseidon V1 jar
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-artifact
-          path: |
-            target/*.jar
-            !target/original-*.jar
+          name: ${{ github.event.repository.name }}-poseidon-v1
+          if-no-files-found: error
+          path: poseidon-v1/target/ECC-2-Poseidon-V1-*.jar
+
+      - name: Upload Poseidon V2 jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-poseidon-v2
+          if-no-files-found: error
+          path: poseidon-v2/target/ECC-2-Poseidon-V2-*.jar
 
   release:
     name: GitHub Release
@@ -65,17 +71,27 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download artifact
+      # One release per version, carrying both variant jars. The file names say which Poseidon line each is for.
+      - name: Download Poseidon V1 jar
         uses: actions/download-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-artifact
+          name: ${{ github.event.repository.name }}-poseidon-v1
+          path: artifact
+
+      - name: Download Poseidon V2 jar
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-poseidon-v2
           path: artifact
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.build.outputs.version }}
-          files: artifact/*.jar
+          fail_on_unmatched_files: true
+          files: |
+            artifact/ECC-2-Poseidon-V1-*.jar
+            artifact/ECC-2-Poseidon-V2-*.jar
 
   deploy:
     name: Deploy to Nexus

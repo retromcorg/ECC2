@@ -4,21 +4,50 @@ A plugin to complement Beta Evolutions V2, handling packets and other misc featu
 
 This repository holds the **core** plugin only. The RetroMC-specific companion (`ECC-2-RMC`) lives separately.
 
+## Compatibility
+
+ECC-2 is built in two variants from the same source. Install the one that matches your server:
+
+| Server | Jar | Java |
+| --- | --- | --- |
+| Project Poseidon V1 (1.x) | `ECC-2-Poseidon-V1-<version>.jar` | 8+ |
+| [Project Poseidon V2](https://github.com/RetroMCOrg/Project-Poseidon-V2) (2.x) | `ECC-2-Poseidon-V2-<version>.jar` | 25+ |
+
+Both jars are attached to the same GitHub release for each version. Both register as `ECC-2`. Each jar checks the server at startup and disables itself with a console error if it is on the wrong Poseidon line.
+
+Use the matching RetroBridge and JBans builds on each line (`RetroBridge-Poseidon-V1` and `lmbd-poseidon` on V1).
+
+On Poseidon V1, set `settings.packet-events.enabled` to `true` in `poseidon.yml`. It is off by default, and without it ECC-2 never receives anything from clients (it logs an error at startup).
+
+Poseidon V1 cannot release a packet id, so on V1 the plugin needs a full server restart after being disabled or reloaded.
+
 ## Building
 
-Requires JDK 25 and Maven.
+Requires JDK 25 and Maven. The V1 variant compiles with `--release 8` on the same JDK.
 
 ```bash
 mvn clean install
 ```
 
-The plugin jar is written to `target/ECC-2-<version>.jar`.
+This produces `poseidon-v1/target/ECC-2-Poseidon-V1-<version>.jar` and `poseidon-v2/target/ECC-2-Poseidon-V2-<version>.jar`. Build only one variant with `mvn -pl poseidon-v1 package` or `mvn -pl poseidon-v2 package`.
+
+Layout:
+
+- `common/src/main` - sources and `plugin.yml` shared by both variants. This is not a Maven module; each variant adds it to its build.
+- `poseidon-v1` - Poseidon V1 variant: its own server, RetroBridge and JBans dependencies, plus V1-only classes.
+- `poseidon-v2` - Poseidon V2 variant: the same for V2.
+
+A class that has to differ between Poseidon lines goes in both `poseidon-v1/src/main/java` and `poseidon-v2/src/main/java` under the same package and name, and not in `common`. Those are the two packets, the `platform` package (packet registration and sending, priority-annotated listeners, the wrong-server check) and the three Bukkit events ECC-2 fires (`ClientHandshakeEvent`, `ModChannelMessageEvent`, `ModChannelRegistrationEvent`).
+
+On Poseidon V1 those three events are legacy named custom events. A plugin listening for them on V1 must put its `@EventHandler` methods on a listener that implements `com.legacyminecraft.poseidon.event.PoseidonCustomListener`.
+
+Maven coordinates (`org.retromc.evolution`): `ECC-2` is the V2 variant, as before, and `ECC-2-V1` is the V1 variant.
 
 ## Dependencies
 
 | Plugin | Requirement | Used for |
 | --- | --- | --- |
-| [Project Poseidon V2](https://github.com/RetroMCOrg/Project-Poseidon-V2) | Required (server) | Packet registration via `ProtocolManager`, modern event API |
+| Project Poseidon V1 or V2 | Required (server) | Packet registration and the event API |
 | RetroBridge | Required (`depend`) | Economy, permissions, auth, vanish and whois integrations |
 | LogBlock | Optional (`softdepend`) | `/lba` augmented lookup view |
 | JBans | Optional (`softdepend`) | LMBD ban relays and evidence tokens |
