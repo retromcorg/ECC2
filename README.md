@@ -77,11 +77,12 @@ Notable options:
 
 This repository contains proprietary RetroMC software.
 
-Use of the software is governed by [LICENSE.md](LICENSE.md).
+Use of the software is governed by the Evolution Client Control Licence,
+Version 2.0. The full terms are
+[kept with the other RetroMC licences](https://github.com/retromcorg/.github/blob/main/licenses/Evolution-Client-Control-Licence-2.0.md).
 
 Access to and use of the source code by authorized external developers is
-additionally governed by the
-[SOURCE-ACCESS-ADDENDUM.md](SOURCE-ACCESS-ADDENDUM.md).
+covered by section 5 of that licence.
 
 Repository access does not grant any rights beyond those expressly provided
 under those terms.
