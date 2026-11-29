@@ -2,10 +2,14 @@ package org.retromc.evolutions.bukkit.cookies;
 
 import org.bukkit.entity.Player;
 import org.retromc.evolutions.bukkit.EvolutionClientControl;
+import org.retromc.evolutions.core.cookies.CookieRules;
+import org.retromc.evolutions.core.cookies.CookieScope;
+import org.retromc.evolutions.core.cookies.CookieState;
 import org.retromc.evolutions.core.events.v1.CookieRequestEvent;
 import org.retromc.evolutions.core.events.v1.CookieResponseEvent;
 import org.retromc.evolutions.core.events.v1.CookieStoreEvent;
 import org.retromc.evolutions.core.events.v1.TransferEvent;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -22,11 +26,11 @@ import java.util.regex.Pattern;
 public class CookieService {
 
     /** Clients older than this disconnect on the cookie and transfer event types. */
-    public static final String MIN_CLIENT_VERSION = "2.0.9";
+    public static final String MIN_CLIENT_VERSION = FeatureVersions.COOKIES;
 
     /** Same limits the client enforces. */
-    public static final Pattern KEY = Pattern.compile("^[a-z0-9_.-]{1,32}(:[a-z0-9_.-]{1,64})?$");
-    public static final int MAX_VALUE_CHARS = 5120;
+    public static final Pattern KEY = CookieRules.KEY_PATTERN;
+    public static final int MAX_VALUE_CHARS = CookieRules.MAX_VALUE_CHARS;
 
     private static final long REQUEST_TIMEOUT_TICKS = 200L; // 10 seconds
 

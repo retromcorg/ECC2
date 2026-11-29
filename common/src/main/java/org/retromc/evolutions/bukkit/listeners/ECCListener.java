@@ -21,6 +21,8 @@ import org.retromc.evolutions.core.events.JsonEventRegistry;
 import org.retromc.evolutions.core.events.v1.*;
 import org.retromc.evolutions.core.privileges.ClientPrivilege;
 import org.retromc.evolutions.core.privileges.ClientPrivilegeManager;
+import org.retromc.evolutions.core.protocol.ConnectionType;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 import org.retromc.evolutions.core.utils.SemVer;
 
 import java.util.ArrayList;
@@ -69,7 +71,7 @@ public class ECCListener implements org.bukkit.event.Listener {
             return;
         }
 
-        if (connectionType == 40) {
+        if (connectionType == ConnectionType.BETA_EVOLUTIONS_V1) {
             if (plugin.getConfig().getConfigBoolean("settings.block-beta-evolutions-1.value")) {
                 plugin.logger(Level.INFO, "Blocking " + player.getName() + " from connecting due to using Beta Evolutions V1 client.");
                 player.kickPlayer(ChatColor.RED + "Update BetaEVO at evolutions.retromc.org");
@@ -79,7 +81,7 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             plugin.logger(Level.INFO, player.getName() + " has connected with Beta Evolutions V1 client (Unsupported). Connection Type: " + connectionType);
             return;
-        } else if (connectionType != 41) {
+        } else if (connectionType != ConnectionType.BETA_EVOLUTIONS_V2) {
             plugin.logger(Level.INFO, player.getName() + " has connected with a non-Evolutions Client Control compatible client. Connection Type: " + connectionType);
             return;
         }
@@ -334,7 +336,7 @@ public class ECCListener implements org.bukkit.event.Listener {
                 list.add(new PlayerTypingEvent.TypingPlayer(p.getName(), uuid.toString()));
             }
         }
-        eventTasks.sendJsonEventToAllEvoClients(new PlayerTypingEvent(list), "2.0.5", true);
+        eventTasks.sendJsonEventToAllEvoClients(new PlayerTypingEvent(list), FeatureVersions.TYPING, true);
     }
 
     /**

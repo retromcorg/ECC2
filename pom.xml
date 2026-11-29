@@ -6,7 +6,7 @@
 
     <groupId>org.retromc.evolution</groupId>
     <artifactId>ECC-2-parent</artifactId>
-    <version>2.2.0</version>
+    <version>2.3.0</version>
     <packaging>pom</packaging>
     <name>ECC-2</name>
     <description>A companion plugin for Beta Evolutions V2</description>
@@ -19,6 +19,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <ecc.common.dir>${project.basedir}/../common/src/main</ecc.common.dir>
+        <evolutions-core.version>1.0.0</evolutions-core.version>
     </properties>
 
     <repositories>
@@ -43,6 +44,15 @@
             </snapshots>
         </repository>
     </repositories>
+
+    <dependencies>
+        <!-- Protocol code shared with the Beta Evolutions client. Shaded into both variant jars. -->
+        <dependency>
+            <groupId>org.retromc</groupId>
+            <artifactId>evolutions-core</artifactId>
+            <version>${evolutions-core.version}</version>
+        </dependency>
+    </dependencies>
 
     <distributionManagement>
         <repository>
@@ -76,6 +86,35 @@
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>build-helper-maven-plugin</artifactId>
                     <version>3.6.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>3.5.3</version>
+                    <executions>
+                        <execution>
+                            <phase>package</phase>
+                            <goals>
+                                <goal>shade</goal>
+                            </goals>
+                            <configuration>
+                                <artifactSet>
+                                    <includes>
+                                        <include>org.retromc:evolutions-core</include>
+                                    </includes>
+                                </artifactSet>
+                                <filters>
+                                    <filter>
+                                        <artifact>org.retromc:evolutions-core</artifact>
+                                        <excludes>
+                                            <exclude>META-INF/**</exclude>
+                                        </excludes>
+                                    </filter>
+                                </filters>
+                                <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
+                            </configuration>
+                        </execution>
+                    </executions>
                 </plugin>
             </plugins>
         </pluginManagement>

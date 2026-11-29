@@ -3,11 +3,12 @@ package org.retromc.evolutions.bukkit;
 import com.google.gson.JsonObject;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.retromc.evolutions.bukkit.cookies.CookieScope;
-import org.retromc.evolutions.bukkit.cookies.CookieState;
+import org.retromc.evolutions.core.cookies.CookieScope;
+import org.retromc.evolutions.core.cookies.CookieState;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.core.events.v1.CenterMessageEvent;
 import org.retromc.evolutions.core.events.v1.SoundFromURLEvent;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 
 import java.util.Map;
 import java.util.Optional;
@@ -83,7 +84,7 @@ public class EvolutionsApiImpl implements EvolutionsAPI {
     public void centerMessage(Player player, String message, Long durationMs) {
         if (!isBetaEvoClient(player.getUniqueId())) return;
         CenterMessageEvent ev = new CenterMessageEvent(message, durationMs);
-        plugin.getEventTasks().sendPacket(player, ev, "2.0.3", true);
+        plugin.getEventTasks().sendPacket(player, ev, FeatureVersions.CENTER_MESSAGE, true);
     }
 
     @Override

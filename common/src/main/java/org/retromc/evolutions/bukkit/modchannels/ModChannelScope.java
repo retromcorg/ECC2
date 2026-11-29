@@ -1,6 +1,7 @@
 package org.retromc.evolutions.bukkit.modchannels;
 
 import org.retromc.evolutions.core.events.v1.ModMessageEvent;
+import org.retromc.evolutions.core.modchannels.ModChannelRules;
 
 import java.util.List;
 import java.util.regex.Pattern;
@@ -10,7 +11,7 @@ import java.util.regex.Pattern;
  */
 public final class ModChannelScope {
 
-    public static final Pattern CHANNEL_ID = Pattern.compile("^[a-z0-9_.-]{1,32}(:[a-z0-9_.-]{1,32})?$");
+    public static final Pattern CHANNEL_ID = ModChannelRules.CHANNEL_ID_PATTERN;
     public static final int MAX_PLAYERS_IN_SCOPE = 100;
 
     private ModChannelScope() {

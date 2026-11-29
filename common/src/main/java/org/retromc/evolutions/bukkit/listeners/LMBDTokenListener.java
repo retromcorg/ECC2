@@ -5,6 +5,7 @@ import org.bukkit.event.EventHandler;
 import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.platform.PlatformCustomListener;
 import org.retromc.evolutions.core.events.v1.LMBDTokenEvent;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 import org.retromc.evolutions.core.privileges.ClientPrivilege;
 import org.retromc.retrobridge.api.event.PlayerAuthenticatedEvent;
 
@@ -63,7 +64,7 @@ public class LMBDTokenListener implements PlatformCustomListener {
                 Player p = plugin.getServer().getPlayerExact(playerName);
 
                 if (p != null && p.isOnline()) {
-                    boolean sent = plugin.getEventTasks().sendPacket(p, tokenEvent, "2.0.1", true);
+                    boolean sent = plugin.getEventTasks().sendPacket(p, tokenEvent, FeatureVersions.LMBD, true);
 
                     if(sent) {
                         plugin.debugLogger(Level.INFO, "Sent LMBD evidence token: " + evidenceToken + " to player " + playerName);

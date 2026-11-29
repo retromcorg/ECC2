@@ -6,6 +6,7 @@ import org.bukkit.event.EventHandler;
 import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.platform.PlatformCustomListener;
 import org.retromc.evolutions.core.events.v1.LMBDBanEvent;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 
 import java.util.logging.Level;
 
@@ -35,6 +36,6 @@ public class LMBDListener implements PlatformCustomListener {
                 banEvent.getBanId()
         );
 
-        plugin.getEventTasks().sendJsonEventToAllEvoClients(lmbdBanEvent, "2.0.1", true);
+        plugin.getEventTasks().sendJsonEventToAllEvoClients(lmbdBanEvent, FeatureVersions.LMBD, true);
     }
 }

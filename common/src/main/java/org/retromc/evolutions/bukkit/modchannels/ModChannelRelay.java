@@ -15,6 +15,7 @@ import org.retromc.evolutions.core.events.v1.ModChannelRegisterEvent;
 import org.retromc.evolutions.core.events.v1.ModChannelsAvailableEvent;
 import org.retromc.evolutions.core.events.v1.ModMessageEvent;
 import org.retromc.evolutions.core.privileges.ClientPrivilege;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,7 +38,7 @@ import java.util.logging.Level;
 public class ModChannelRelay {
 
     /** First client release that understands the mod channel events. Older clients must never receive them. */
-    public static final String MIN_CLIENT_VERSION = "2.0.9";
+    public static final String MIN_CLIENT_VERSION = FeatureVersions.MOD_CHANNELS;
 
     public static final String PERMISSION = "evolutions.client.modchannels";
 

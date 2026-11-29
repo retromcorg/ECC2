@@ -6,6 +6,7 @@ import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 import org.retromc.evolutions.bukkit.packets.Packet222Ping;
 import org.retromc.evolutions.bukkit.platform.Platform;
+import org.retromc.evolutions.core.protocol.FeatureVersions;
 import org.retromc.evolutions.core.utils.SemVer;
 
 import java.util.Map;
@@ -14,7 +15,7 @@ import java.util.UUID;
 
 public class PingTracker {
 
-    private static final String MIN_PING_VERSION = "2.0.3";
+    private static final String MIN_PING_VERSION = FeatureVersions.PING;
     private static final double SMOOTHING_ALPHA = 0.20d;
 
     private final EvolutionClientControl plugin;

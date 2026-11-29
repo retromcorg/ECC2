@@ -3,8 +3,8 @@ package org.retromc.evolutions.bukkit;
 import com.google.gson.JsonObject;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.retromc.evolutions.bukkit.cookies.CookieScope;
-import org.retromc.evolutions.bukkit.cookies.CookieState;
+import org.retromc.evolutions.core.cookies.CookieScope;
+import org.retromc.evolutions.core.cookies.CookieState;
 import org.retromc.evolutions.bukkit.models.ClientStatus;
 
 import java.util.Map;
