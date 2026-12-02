@@ -1,6 +1,7 @@
 package org.retromc.evolutions.bukkit.platform;
 
 import com.legacyminecraft.poseidon.event.network.ServerReceivePacketEvent;
+import com.legacyminecraft.poseidon.event.profile.PlayerProfileIdChangedEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -9,6 +10,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.entity.Player;
 import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.listeners.ECCListener;
+import org.retromc.evolutions.bukkit.listeners.ProfileMigrationListener;
 import org.retromc.evolutions.bukkit.packets.Packet221JsonEvent;
 import org.retromc.evolutions.bukkit.packets.Packet222Ping;
 import org.retromc.evolutions.bukkit.painting.PaintingSelectorManager;
@@ -17,17 +19,19 @@ import org.retromc.evolutions.bukkit.painting.PaintingSelectorManager;
  * Holds the handlers that need an explicit priority or a server-specific packet event, and forwards them to
  * the shared code. The priority type on {@code @EventHandler} differs between Poseidon lines.
  * <p>
- * Poseidon V2 variant: {@code EventPriority} and {@code ServerReceivePacketEvent}.
+ * Poseidon V2 variant: {@code EventPriority}, {@code ServerReceivePacketEvent} and {@code PlayerProfileIdChangedEvent}.
  */
 public class PlatformListener implements Listener {
     private final EvolutionClientControl plugin;
     private final ECCListener eccListener;
     private final PaintingSelectorManager paintingSelector;
+    private final ProfileMigrationListener profileMigration;
 
     public PlatformListener(EvolutionClientControl plugin, ECCListener eccListener, PaintingSelectorManager paintingSelector) {
         this.plugin = plugin;
         this.eccListener = eccListener;
         this.paintingSelector = paintingSelector;
+        this.profileMigration = new ProfileMigrationListener(plugin);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -38,6 +42,11 @@ public class PlatformListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPaintingPlace(PaintingPlaceEvent event) {
         paintingSelector.onPaintingPlace(event);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onProfileIdChanged(PlayerProfileIdChangedEvent event) {
+        profileMigration.onProfileIdChanged(event);
     }
 
     // Fired on the Netty decoder thread, so only thread safe work may happen here directly.
