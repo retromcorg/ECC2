@@ -25,9 +25,9 @@ commands:
     description: Set nametag color for yourself or another player
     usage: /nametag <color|clear> [player]
     permission: evolutions.client.nametag
-  ping:
+  eping:
     description: Show your ping for Beta Evolutions clients
-    usage: /ping
+    usage: /eping
   lba:
     description: Lookup for LogBlock augmenent view
     usage: /lba

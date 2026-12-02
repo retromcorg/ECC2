@@ -101,7 +101,7 @@ public class EvolutionClientControl extends JavaPlugin {
         // Register the commands
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
         getCommand("nametag").setExecutor(new NametagCommand(this));
-        getCommand("ping").setExecutor(new PingCommand(this));
+        getCommand("eping").setExecutor(new PingCommand(this));
         getCommand("transfer").setExecutor(new TransferCommand(this));
 
         // The LogBlock augmented view is optional and requires a compatible LogBlock plugin to be installed. If the config option is disabled or LogBlock is not found, the /lba command will not be registered.

@@ -70,7 +70,7 @@ Notable options:
 | --- | --- | --- |
 | `/clientstatus [player]` | `evolutions.clientstatus` | Shows Beta Evolutions client usage and versions |
 | `/nametag <color\|clear> [player]` | `evolutions.client.nametag` | Sets a nametag colour |
-| `/ping` | — | Shows your ping for Beta Evolutions clients |
+| `/eping` | — | Shows your ping for Beta Evolutions clients |
 | `/lba <parameters>` | `logblock.lookup` | LogBlock augmented lookup view |
 
 ## License and Source Access
