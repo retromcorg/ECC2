@@ -141,7 +141,11 @@ public class EvolutionClientControl extends JavaPlugin {
         debugLogging = this.configuration.getConfigBoolean("settings.debug-logging.value");
 
         // Scheduled Tasks
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new V1UpdateMessageTask(this),  18000L,  18000L); // Message Beta Evo 1 clients every 5 minutes (6000 ticks)
+        if (this.configuration.getConfigBoolean("settings.v1-update-message.value")) {
+            Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new V1UpdateMessageTask(this), 18000L, 18000L); // Message Beta Evo 1 clients every 15 minutes (18000 ticks)
+        } else {
+            logger(Level.INFO, "The Beta Evolutions 1 update message is disabled in the config.");
+        }
         Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> pingTracker.sendPings(), 20L, 20L);
 
         log.info("[" + pluginName + "] Is Loaded, Version: " + pdf.getVersion());

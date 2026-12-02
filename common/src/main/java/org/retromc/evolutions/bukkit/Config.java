@@ -51,6 +51,9 @@ public class Config extends Configuration {
         generateConfigOption("settings.block-beta-evolutions-1.info", "Whether Beta Evolutions 1 clients should be blocked from connecting to the server.");
         generateConfigOption("settings.block-beta-evolutions-1.value", false);
 
+        generateConfigOption("settings.v1-update-message.info", "Whether Beta Evolutions 1 clients should be periodically reminded to upgrade to Beta Evolutions 2.");
+        generateConfigOption("settings.v1-update-message.value", true);
+
         generateConfigOption("settings.server-info.name.info", "The server name to display to clients.");
         generateConfigOption("settings.server-info.name.value", "RetroMC");
 
