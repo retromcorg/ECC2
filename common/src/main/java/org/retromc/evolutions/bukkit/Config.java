@@ -77,6 +77,9 @@ public class Config extends Configuration {
         generateConfigOption("settings.player-list.send-country.info", "Whether to send country information in the player list via RetroBridge WHOIS providers. Players still need the client privilege to see country information on the tab list.");
         generateConfigOption("settings.player-list.send-country.value", true);
 
+        generateConfigOption("settings.ping-alias.info", "Whether to register /ping as an alias for /eping. Disable this if another plugin provides /ping.");
+        generateConfigOption("settings.ping-alias.value", true);
+
         generateConfigOption("settings.logblock-ar.info", "Whether the /lba LogBlock augmented view is available. Requires a compatible LogBlock plugin to be installed.");
         generateConfigOption("settings.logblock-ar.value", true);
 

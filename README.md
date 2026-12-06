@@ -71,6 +71,7 @@ Notable options:
 
 - `settings.debug-logging.value` — verbose logging (default `false`)
 - `settings.logblock-ar.value` — enables the `/lba` augmented view (default `true`)
+- `settings.ping-alias.value` — registers `/ping` as an alias for `/eping` (default `true`)
 - `settings.server-info.minimum-client-version.value` — lowest Beta Evolutions version permitted to establish communication
 
 ## Commands
