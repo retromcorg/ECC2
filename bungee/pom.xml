@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.retromc.evolution</groupId>
+        <artifactId>ECC-2-parent</artifactId>
+        <version>2.3.0</version>
+    </parent>
+
+    <artifactId>ECC-2-Bungee</artifactId>
+    <name>ECC-2</name>
+    <description>A companion plugin for Beta Evolutions V2 (BungeePoseidon)</description>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
+
+    <build>
+        <finalName>ECC-2-Bungee-${project.version}</finalName>
+        <!-- Not the parent's common/ resources: those are the Bukkit plugin.yml -->
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- The shared common/ sources are Bukkit code, keep them out of the proxy jar -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>add-common-sources</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>com.legacyminecraft</groupId>
+            <artifactId>bungeeposeidon-proxy</artifactId>
+            <version>1.0.0-rc-4</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>
