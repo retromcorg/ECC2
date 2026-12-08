@@ -1,0 +1,4 @@
+name: ${project.name}
+main: org.retromc.evolutions.bungee.EvolutionClientControlBungee
+version: ${project.version}
+author: JohnyMuffin, Garsoon, Grassboii, zavdav

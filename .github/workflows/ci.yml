@@ -62,6 +62,13 @@ jobs:
           if-no-files-found: error
           path: poseidon-v2/target/ECC-2-Poseidon-V2-*.jar
 
+      - name: Upload Bungee jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-bungee
+          if-no-files-found: error
+          path: bungee/target/ECC-2-Bungee-*.jar
+
   release:
     name: GitHub Release
     needs: build
@@ -71,7 +78,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      # One release per version, carrying both variant jars. The file names say which Poseidon line each is for.
+      # One release per version, carrying all variant jars. The file names say which platform each is for.
       - name: Download Poseidon V1 jar
         uses: actions/download-artifact@v4
         with:
@@ -84,6 +91,12 @@ jobs:
           name: ${{ github.event.repository.name }}-poseidon-v2
           path: artifact
 
+      - name: Download Bungee jar
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-bungee
+          path: artifact
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -92,6 +105,7 @@ jobs:
           files: |
             artifact/ECC-2-Poseidon-V1-*.jar
             artifact/ECC-2-Poseidon-V2-*.jar
+            artifact/ECC-2-Bungee-*.jar
 
   deploy:
     name: Deploy to Nexus

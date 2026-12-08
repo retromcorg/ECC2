@@ -6,7 +6,7 @@ This repository holds the **core** plugin only. The RetroMC-specific companion (
 
 ## Compatibility
 
-ECC-2 is built in two variants from the same source. Install the one that matches your server:
+ECC-2 is built in two server variants from the same source. Install the one that matches your server:
 
 | Server | Jar | Java |
 | --- | --- | --- |
@@ -21,6 +21,14 @@ On Poseidon V1, set `settings.packet-events.enabled` to `true` in `poseidon.yml`
 
 Poseidon V1 cannot release a packet id, so on V1 the plugin needs a full server restart after being disabled or reloaded.
 
+### BungeePoseidon proxy
+
+ECC-2-Bungee is a separate plugin for a [BungeePoseidon](https://github.com/legacyminecraft/BungeePoseidon) proxy. Its API covers the handshake result (`isBetaEvoClient`, `getClientStatus`) and cookies. The server variants can still run on the backends.
+
+- It registers packets 221 and 222 in the proxy so Beta Evolutions packets reach the backends.
+- A Beta Evolutions V2 login is held until the client answers the proxy's handshake (at most 10 s), so the API already works in `LoginEvent` and `PostLoginEvent`.
+- Cookie callbacks run on a proxy thread. Start the proxy with `-Decc.debug=true` for debug logging.
+
 ## Building
 
 Requires JDK 25 and Maven. The V1 variant compiles with `--release 8` on the same JDK.
@@ -29,19 +37,20 @@ Requires JDK 25 and Maven. The V1 variant compiles with `--release 8` on the sam
 mvn clean install
 ```
 
-This produces `poseidon-v1/target/ECC-2-Poseidon-V1-<version>.jar` and `poseidon-v2/target/ECC-2-Poseidon-V2-<version>.jar`. Build only one variant with `mvn -pl poseidon-v1 package` or `mvn -pl poseidon-v2 package`.
+This produces `poseidon-v1/target/ECC-2-Poseidon-V1-<version>.jar`, `poseidon-v2/target/ECC-2-Poseidon-V2-<version>.jar` and `bungee/target/ECC-2-Bungee-<version>.jar`. Build only one variant with `mvn -pl poseidon-v1 package`, `mvn -pl poseidon-v2 package` or `mvn -pl bungee package`.
 
 Layout:
 
 - `common/src/main` - sources and `plugin.yml` shared by both variants. This is not a Maven module; each variant adds it to its build.
 - `poseidon-v1` - Poseidon V1 variant: its own server, RetroBridge and JBans dependencies, plus V1-only classes.
 - `poseidon-v2` - Poseidon V2 variant: the same for V2.
+- `bungee` - BungeePoseidon proxy plugin. It does not use `common`; it shares only `evolutions-core` with the server variants.
 
 A class that has to differ between Poseidon lines goes in both `poseidon-v1/src/main/java` and `poseidon-v2/src/main/java` under the same package and name, and not in `common`. Those are the two packets, the `platform` package (packet registration and sending, priority-annotated listeners, the wrong-server check) and the three Bukkit events ECC-2 fires (`ClientHandshakeEvent`, `ModChannelMessageEvent`, `ModChannelRegistrationEvent`).
 
 On Poseidon V1 those three events are legacy named custom events. A plugin listening for them on V1 must put its `@EventHandler` methods on a listener that implements `com.legacyminecraft.poseidon.event.PoseidonCustomListener`.
 
-Maven coordinates (`org.retromc.evolution`): `ECC-2` is the V2 variant, as before, and `ECC-2-V1` is the V1 variant.
+Maven coordinates (`org.retromc.evolution`): `ECC-2` is the V2 variant, as before, `ECC-2-V1` is the V1 variant, and `ECC-2-Bungee` is the proxy plugin.
 
 ## Dependencies
 
@@ -62,6 +71,7 @@ Notable options:
 
 - `settings.debug-logging.value` — verbose logging (default `false`)
 - `settings.logblock-ar.value` — enables the `/lba` augmented view (default `true`)
+- `settings.ping-alias.value` — registers `/ping` as an alias for `/eping` (default `true`)
 - `settings.server-info.minimum-client-version.value` — lowest Beta Evolutions version permitted to establish communication
 
 ## Commands
@@ -70,7 +80,7 @@ Notable options:
 | --- | --- | --- |
 | `/clientstatus [player]` | `evolutions.clientstatus` | Shows Beta Evolutions client usage and versions |
 | `/nametag <color\|clear> [player]` | `evolutions.client.nametag` | Sets a nametag colour |
-| `/ping` | — | Shows your ping for Beta Evolutions clients |
+| `/eping` | — | Shows your ping for Beta Evolutions clients |
 | `/lba <parameters>` | `logblock.lookup` | LogBlock augmented lookup view |
 
 ## License and Source Access

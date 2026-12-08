@@ -4,14 +4,17 @@ import org.retromc.evolutions.bukkit.cookies.CookieService;
 import org.retromc.evolutions.bukkit.modchannels.ModChannelRelay;
 import com.johnymuffin.jban.beta.JohnyBans;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandMap;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.ServicePriority;
+import org.bukkit.plugin.SimplePluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.retromc.evolutions.bukkit.integration.IntegrationManager;
 import org.retromc.retrobridge.RetroBridge;
 import org.retromc.evolutions.bukkit.commands.ClientStatusCommand;
 import org.retromc.evolutions.bukkit.commands.LBACommand;
 import org.retromc.evolutions.bukkit.commands.NametagCommand;
+import org.retromc.evolutions.bukkit.commands.PingAliasCommand;
 import org.retromc.evolutions.bukkit.commands.PingCommand;
 import org.retromc.evolutions.bukkit.commands.TransferCommand;
 import org.retromc.evolutions.bukkit.events.EventTasks;
@@ -28,6 +31,7 @@ import org.retromc.evolutions.bukkit.ping.PingTracker;
 import org.retromc.evolutions.bukkit.tasks.V1UpdateMessageTask;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -101,8 +105,21 @@ public class EvolutionClientControl extends JavaPlugin {
         // Register the commands
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
         getCommand("nametag").setExecutor(new NametagCommand(this));
-        getCommand("ping").setExecutor(new PingCommand(this));
+        getCommand("eping").setExecutor(new PingCommand(this));
         getCommand("transfer").setExecutor(new TransferCommand(this));
+
+        if (configuration.getConfigBoolean("settings.ping-alias.value")) {
+            try {
+                Field field = SimplePluginManager.class.getDeclaredField("commandMap");
+                field.setAccessible(true);
+                CommandMap commandMap = (CommandMap) field.get(Bukkit.getPluginManager());
+                if (!commandMap.register(pluginName.toLowerCase(), new PingAliasCommand(getCommand("eping")))) {
+                    logger(Level.WARNING, "/ping is already registered by another plugin. The alias is available as /" + pluginName.toLowerCase() + ":ping instead.");
+                }
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                logger(Level.WARNING, "Failed to register the /ping alias: " + e);
+            }
+        }
 
         // The LogBlock augmented view is optional and requires a compatible LogBlock plugin to be installed. If the config option is disabled or LogBlock is not found, the /lba command will not be registered.
         if (!configuration.getConfigBoolean("settings.logblock-ar.value")) {
@@ -141,7 +158,11 @@ public class EvolutionClientControl extends JavaPlugin {
         debugLogging = this.configuration.getConfigBoolean("settings.debug-logging.value");
 
         // Scheduled Tasks
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new V1UpdateMessageTask(this),  18000L,  18000L); // Message Beta Evo 1 clients every 5 minutes (6000 ticks)
+        if (this.configuration.getConfigBoolean("settings.v1-update-message.value")) {
+            Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new V1UpdateMessageTask(this), 18000L, 18000L); // Message Beta Evo 1 clients every 15 minutes (18000 ticks)
+        } else {
+            logger(Level.INFO, "The Beta Evolutions 1 update message is disabled in the config.");
+        }
         Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> pingTracker.sendPings(), 20L, 20L);
 
         log.info("[" + pluginName + "] Is Loaded, Version: " + pdf.getVersion());

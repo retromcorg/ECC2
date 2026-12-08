@@ -107,6 +107,25 @@ public class NametagManager {
         saveStorage();
     }
 
+    public boolean hasStoredColor(UUID uuid) {
+        return storage.has(uuid.toString());
+    }
+
+    /**
+     * Moves the stored color of {@code oldId} to {@code newId} without saving.
+     * The caller must make sure that no color is stored for {@code newId}.
+     */
+    public void rekeyColor(UUID oldId, UUID newId) {
+        JsonElement stored = storage.remove(oldId.toString());
+        if (stored != null) {
+            storage.add(newId.toString(), stored);
+        }
+    }
+
+    public void save() {
+        saveStorage();
+    }
+
 
     private void loadStorage() {
         if (!storageFile.exists()) {
