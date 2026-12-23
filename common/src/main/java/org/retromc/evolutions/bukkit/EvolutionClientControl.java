@@ -136,7 +136,7 @@ public class EvolutionClientControl extends JavaPlugin {
         }
 
         // Register the JSON event and ping packets with the server
-        if (!Platform.registerPackets()) {
+        if (!Platform.registerPackets(this)) {
             logger(Level.SEVERE, "Failed to register the ECC packets. Another plugin may already hold packet id 221 or 222, or on Poseidon V1 the plugin was re-enabled without a server restart; client communication will not work.");
         }
 
