@@ -5,6 +5,7 @@ import net.minecraft.server.NetServerHandler;
 import net.minecraft.server.Packet;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
+import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.packets.Packet221JsonEvent;
 import org.retromc.evolutions.bukkit.packets.Packet222Ping;
 
@@ -32,7 +33,7 @@ public final class Platform {
      * @return false if either packet could not be registered. On V1 that also happens when the plugin is
      * re-enabled without a server restart, because V1 cannot release a packet id.
      */
-    public static boolean registerPackets() {
+    public static boolean registerPackets(EvolutionClientControl plugin) {
         try {
             Packet.registerPacket(Packet221JsonEvent.PACKET_ID, true, true, Packet221JsonEvent.class);
             Packet.registerPacket(Packet222Ping.PACKET_ID, true, true, Packet222Ping.class);

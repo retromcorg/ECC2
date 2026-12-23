@@ -4,6 +4,7 @@ import com.legacyminecraft.poseidon.network.connection.PlayerConnection;
 import com.legacyminecraft.poseidon.network.protocol.ProtocolManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.retromc.evolutions.bukkit.EvolutionClientControl;
 import org.retromc.evolutions.bukkit.packets.Packet221JsonEvent;
 import org.retromc.evolutions.bukkit.packets.Packet222Ping;
 
@@ -28,10 +29,10 @@ public final class Platform {
      * @return false if either packet could not be registered. registerDuplexPacket returns false rather than
      * throwing when an id or class is taken.
      */
-    public static boolean registerPackets() {
+    public static boolean registerPackets(EvolutionClientControl plugin) {
         ProtocolManager protocolManager = Bukkit.getProtocolManager();
-        boolean jsonRegistered = protocolManager.registerDuplexPacket(Packet221JsonEvent.PACKET_ID, Packet221JsonEvent.class, Packet221JsonEvent.CODEC);
-        boolean pingRegistered = protocolManager.registerDuplexPacket(Packet222Ping.PACKET_ID, Packet222Ping.class, Packet222Ping.CODEC);
+        boolean jsonRegistered = protocolManager.registerDuplexPacket(plugin, Packet221JsonEvent.PACKET_ID, Packet221JsonEvent.class, Packet221JsonEvent.CODEC);
+        boolean pingRegistered = protocolManager.registerDuplexPacket(plugin, Packet222Ping.PACKET_ID, Packet222Ping.class, Packet222Ping.CODEC);
         return jsonRegistered && pingRegistered;
     }
 
