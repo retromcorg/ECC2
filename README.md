@@ -83,16 +83,6 @@ Notable options:
 | `/eping` | — | Shows your ping for Beta Evolutions clients |
 | `/lba <parameters>` | `logblock.lookup` | LogBlock augmented lookup view |
 
-## License and Source Access
+## License
 
-This repository contains proprietary RetroMC software.
-
-Use of the software is governed by the Evolution Client Control Licence,
-Version 2.0. The full terms are
-[kept with the other RetroMC licences](https://github.com/retromcorg/.github/blob/main/licenses/Evolution-Client-Control-Licence-2.0.md).
-
-Access to and use of the source code by authorized external developers is
-covered by section 5 of that licence.
-
-Repository access does not grant any rights beyond those expressly provided
-under those terms.
+This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md).

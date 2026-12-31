@@ -11,6 +11,14 @@
     <name>ECC-2</name>
     <description>A companion plugin for Beta Evolutions V2</description>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <modules>
         <module>poseidon-v1</module>
         <module>poseidon-v2</module>
