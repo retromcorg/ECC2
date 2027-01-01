@@ -36,10 +36,21 @@ commands:
     description: Send a Beta Evolutions client to another server
     usage: /transfer <player> <host> [port]
     permission: evolutions.transfer
+  relay:
+    description: Controls the VOIP relay server
+    usage: /relay <status|stats|mute|unmute>
+    aliases: [ voip ]
+    permission: evolutions.relay
+  vparty:
+    description: Manage your VOIP party
+    usage: /vparty <invite|accept|deny|leave|kick|list>
 
 permissions:
   evolutions.transfer:
     description: Lets the player use /transfer
+    default: op
+  evolutions.relay:
+    description: Lets the player use /relay (alias /voip) to view the VOIP relay and voice mute players
     default: op
   evolutions.client.modchannels:
     description: Lets the player's Beta Evolutions client use mod channels (client to client mod messages relayed by the server)

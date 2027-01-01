@@ -73,6 +73,7 @@ Notable options:
 - `settings.logblock-ar.value` — enables the `/lba` augmented view (default `true`)
 - `settings.ping-alias.value` — registers `/ping` as an alias for `/eping` (default `true`)
 - `settings.server-info.minimum-client-version.value` — lowest Beta Evolutions version permitted to establish communication
+- `settings.voip.enabled.value` - runs the voice chat relay (default `false`), see [Voice chat](#voice-chat)
 
 ## Commands
 
@@ -82,6 +83,25 @@ Notable options:
 | `/nametag <color\|clear> [player]` | `evolutions.client.nametag` | Sets a nametag colour |
 | `/eping` | — | Shows your ping for Beta Evolutions clients |
 | `/lba <parameters>` | `logblock.lookup` | LogBlock augmented lookup view |
+| `/transfer <player> <host> [port]` | `evolutions.transfer` | Sends a Beta Evolutions client to another server |
+| `/relay <status\|stats\|mute\|unmute>` (alias `/voip`) | `evolutions.relay` | Shows the VOIP relay and voice mutes players |
+| `/vparty <invite\|accept\|deny\|leave\|kick\|list>` | - | Manages your VOIP party |
+
+## Voice chat
+
+ECC-2 can run a UDP relay for proximity voice chat between Beta Evolutions clients. It is off by default.
+
+1. Set `settings.voip.enabled.value` to `true`.
+2. Set `settings.voip.address.value` to a hostname or IP that players can reach. The default of `localhost` only works for a client on the same machine.
+3. Open the UDP port in `settings.voip.port.value` (default `25866`) to players.
+4. Give players `evolutions.client.voip.connect`. Only players with it (or op, or `evolutions.client.admin`) are told where the relay is.
+5. Restart the server.
+
+Voice carries 128 blocks within one world. Members of a `/vparty` hear each other at any distance and across worlds. `/relay mute <player> [10m|2h|1d]` stops a player's voice being relayed, and mutes are kept in `plugins/ECC-2/voip-muted.yml`.
+
+The relay forwards Opus frames without decoding them. A client has to put the one-time code from its offer in every packet, and the position it reports is replaced with the server's when the two are more than 64 blocks apart.
+
+VOIP used to live in ECC-2-RMC. Run it from one plugin only: both would bind the same port, and ECC-2 now owns `/relay` and `/vparty`, so an ECC-2-RMC that still has VOIP loses those commands. When moving over, copy the `settings.voip` values from `plugins/ECC-2-RMC/config.yml` and copy `plugins/ECC-2-RMC/muted.yml` to `plugins/ECC-2/voip-muted.yml`.
 
 ## License
 

@@ -111,6 +111,7 @@ public class ECCListener implements org.bukkit.event.Listener {
         plugin.getPingTracker().clear(uuid);
         plugin.getModChannelRelay().onSessionEnd(event.getPlayer());
         plugin.getCookieService().onSessionEnd(event.getPlayer());
+        plugin.getVoipService().onSessionEnd(event.getPlayer());
 
         cancelTypingTimeout(uuid);
         boolean wasTyping = typingPlayers.remove(uuid);
@@ -205,6 +206,9 @@ public class ECCListener implements org.bukkit.event.Listener {
 
             // Offer the mod channel relay (version gated, older clients never see it)
             plugin.getModChannelRelay().onClientReady(player);
+
+            // Tell the client where the voice chat relay is, if VOIP is on and the player may use it
+            plugin.getVoipService().onClientReady(player);
 
             Bukkit.getPluginManager().callEvent(new ClientHandshakeEvent(player, status));
         } else if (event instanceof PlayerListEvent) {

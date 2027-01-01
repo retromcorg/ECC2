@@ -4,6 +4,8 @@ import org.retromc.evolutions.bukkit.cookies.CookieService;
 import org.retromc.evolutions.bukkit.modchannels.ModChannelRelay;
 import com.johnymuffin.jban.beta.JohnyBans;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandMap;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.ServicePriority;
@@ -29,6 +31,7 @@ import org.retromc.evolutions.bukkit.platform.PoseidonLine;
 import org.retromc.evolutions.bukkit.painting.PaintingSelectorManager;
 import org.retromc.evolutions.bukkit.ping.PingTracker;
 import org.retromc.evolutions.bukkit.tasks.V1UpdateMessageTask;
+import org.retromc.evolutions.bukkit.voip.VoipService;
 
 import java.io.File;
 import java.lang.reflect.Field;
@@ -51,6 +54,7 @@ public class EvolutionClientControl extends JavaPlugin {
     private PaintingSelectorManager paintingSelector;
     private ModChannelRelay modChannelRelay;
     private CookieService cookieService;
+    private VoipService voipService;
 
     private HashMap<UUID, ClientStatus> clientStatuses = new HashMap<>(); // Track the client info (if they are using beta evo, etc) for each player
 
@@ -101,6 +105,7 @@ public class EvolutionClientControl extends JavaPlugin {
         paintingSelector = new PaintingSelectorManager(this);
         modChannelRelay = new ModChannelRelay(this);
         cookieService = new CookieService(this);
+        voipService = new VoipService(this);
 
         // Register the commands
         getCommand("clientstatus").setExecutor(new ClientStatusCommand(this));
@@ -157,6 +162,21 @@ public class EvolutionClientControl extends JavaPlugin {
 
         debugLogging = this.configuration.getConfigBoolean("settings.debug-logging.value");
 
+        // Voice chat is optional: it opens a UDP port, and clients need an address they can reach it on
+        if (configuration.getConfigBoolean("settings.voip.enabled.value")) {
+            voipService.start();
+        } else {
+            logger(Level.INFO, "VOIP is disabled in the config.");
+        }
+        if (!voipService.isRunning()) {
+            CommandExecutor voipDisabled = (sender, command, label, args) -> {
+                sender.sendMessage(ChatColor.RED + "VOIP is not enabled on this server.");
+                return true;
+            };
+            getCommand("relay").setExecutor(voipDisabled);
+            getCommand("vparty").setExecutor(voipDisabled);
+        }
+
         // Scheduled Tasks
         if (this.configuration.getConfigBoolean("settings.v1-update-message.value")) {
             Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new V1UpdateMessageTask(this), 18000L, 18000L); // Message Beta Evo 1 clients every 15 minutes (18000 ticks)
@@ -176,6 +196,10 @@ public class EvolutionClientControl extends JavaPlugin {
         // Release the packet ids where the server supports it, so the plugin can be re-enabled without a restart
         if (!platformMismatch) {
             Platform.unregisterPackets();
+        }
+
+        if (voipService != null) {
+            voipService.shutdown();
         }
 
         // Save configuration
@@ -250,6 +274,10 @@ public class EvolutionClientControl extends JavaPlugin {
 
     public CookieService getCookieService() {
         return cookieService;
+    }
+
+    public VoipService getVoipService() {
+        return voipService;
     }
 
     public IntegrationManager getIntegrationManager() {

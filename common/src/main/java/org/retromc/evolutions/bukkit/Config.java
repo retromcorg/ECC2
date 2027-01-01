@@ -92,6 +92,30 @@ public class Config extends Configuration {
         generateConfigOption("settings.mod-channels.max-payload-chars.info", "The maximum size of one mod channel message payload, in JSON characters.");
         generateConfigOption("settings.mod-channels.max-payload-chars.value", 32768);
 
+        generateConfigOption("settings.voip.enabled.info", "Whether to run the proximity voice chat relay for Beta Evolutions clients. Players need the evolutions.client.voip.connect permission to be offered it. Requires a restart to change.");
+        generateConfigOption("settings.voip.enabled.value", false);
+
+        generateConfigOption("settings.voip.address.info", "The address clients are told to send voice to. Must be reachable by players, so set this to the public hostname or IP of the server.");
+        generateConfigOption("settings.voip.address.value", "localhost");
+
+        generateConfigOption("settings.voip.port.info", "The UDP port the voice chat relay listens on. It must be open to players.");
+        generateConfigOption("settings.voip.port.value", 25866);
+
+        generateConfigOption("settings.voip.max-clients.info", "The maximum number of clients that can connect to the voice chat relay.");
+        generateConfigOption("settings.voip.max-clients.value", 100);
+
+        generateConfigOption("settings.voip.client-timeout.info", "The time in milliseconds before an inactive voice chat client is dropped.");
+        generateConfigOption("settings.voip.client-timeout.value", 30000);
+
+        generateConfigOption("settings.voip.buffer-size.info", "The size of the voice chat receive buffer in bytes. Minimum 4096.");
+        generateConfigOption("settings.voip.buffer-size.value", 8192);
+
+        generateConfigOption("settings.voip.logging.info", "Whether to log voice chat clients connecting and disconnecting.");
+        generateConfigOption("settings.voip.logging.value", true);
+
+        generateConfigOption("settings.voip.verbose-logging.info", "Whether to log every voice chat packet. Very noisy, only for debugging.");
+        generateConfigOption("settings.voip.verbose-logging.value", false);
+
         this.removeProperty("settings.mod-channels.max-radius");
         this.removeProperty("settings.mod-channels.messages-per-second");
         this.removeProperty("settings.mod-channels.burst");
