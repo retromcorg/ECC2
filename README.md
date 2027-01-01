@@ -94,7 +94,7 @@ ECC-2 can run a UDP relay for proximity voice chat between Beta Evolutions clien
 1. Set `settings.voip.enabled.value` to `true`.
 2. Set `settings.voip.address.value` to a hostname or IP that players can reach. The default of `localhost` only works for a client on the same machine.
 3. Open the UDP port in `settings.voip.port.value` (default `25866`) to players.
-4. Give players `evolutions.client.voip.connect`. Only players with it (or op, or `evolutions.client.admin`) are told where the relay is.
+4. Give players `evolutions.client.voip.connect` to hear voice chat and `evolutions.client.voip.talk` to speak. Only players with `evolutions.client.voip.connect` (or op, or `evolutions.client.admin`) are told where the relay is.
 5. Restart the server.
 
 Voice carries 128 blocks within one world. Members of a `/vparty` hear each other at any distance and across worlds. `/relay mute <player> [10m|2h|1d]` stops a player's voice being relayed, and mutes are kept in `plugins/ECC-2/voip-muted.yml`.
